@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harchenko Pin Publisher – sign-in code</title>
+<style>
+  body { font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; }
+  code { display: block; font-size: 1.2em; padding: 14px; background: #f3f3f3; border-radius: 8px; word-break: break-all; }
+  button { margin-top: 12px; font-size: 1em; padding: 8px 16px; }
+</style>
+</head>
+<body>
+<h1>Harchenko Pin Publisher</h1>
+<div id="out">No sign-in code in this link.</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const out = document.getElementById('out');
+  if (q.get('code')) {
+    out.innerHTML = '<p>Pinterest sign-in finished. Copy this code back into the terminal:</p><code id="c"></code><button id="b">Copy</button>';
+    document.getElementById('c').textContent = q.get('code');
+    document.getElementById('b').onclick = () => navigator.clipboard.writeText(q.get('code'));
+  } else if (q.get('error')) {
+    out.textContent = 'Pinterest returned an error: ' + q.get('error');
+  }
+</script>
+</body>
+</html>
